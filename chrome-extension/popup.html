@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feed Finito</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 390px;
+      background: #14171f;
+      color: #f3f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+    }
+    h1 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 13px;
+    }
+    input[type="number"] {
+      width: 68px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: #0b0d13;
+      color: #fff;
+      font-size: 13px;
+      text-align: center;
+    }
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #3b82f6;
+    }
+    .sec-title {
+      margin: 12px 0 4px 0;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #94a3b8;
+      letter-spacing: 0.04em;
+    }
+    .site-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 12.5px;
+    }
+    .site-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .site-sub.cd {
+      color: #f87171;
+    }
+    .btn-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.sec {
+      background: rgba(255,255,255,0.1);
+      color: #e5e7eb;
+    }
+    #msg {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #4ade80;
+      min-height: 16px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚙️ Feed Finito</h1>
+
+  <div class="field">
+    <label for="cd">Tiempo de espera (minutos)</label>
+    <input id="cd" type="number" min="1" max="1440" />
+  </div>
+  <div class="field">
+    <label for="badge">Mostrar contador flotante (ej. 7/15)</label>
+    <input id="badge" type="checkbox" />
+  </div>
+  <div class="field">
+    <label for="shared">Enfriamiento compartido entre redes</label>
+    <input id="shared" type="checkbox" />
+  </div>
+
+  <div class="sec-title">Redes vigiladas y límite por sesión</div>
+  <div id="sites"></div>
+
+  <div class="btn-row">
+    <div style="display:flex; gap:6px;">
+      <button class="sec" id="export">Exportar</button>
+      <button class="sec" id="import">Importar</button>
+    </div>
+    <button id="save">Guardar</button>
+  </div>
+  <div id="msg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

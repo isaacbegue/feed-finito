@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Feed Finito — Límite de Scroll Infinito",
+  "version": "1.0.3",
+  "description": "Elimina el scroll infinito en redes sociales: permite ver N publicaciones/videos y pausa el feed durante X minutos sin bloquear mensajes, búsquedas ni perfiles.",
+  "permissions": ["storage"],
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Feed Finito",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*",
+        "https://*.instagram.com/*",
+        "https://*.facebook.com/*",
+        "https://*.x.com/*",
+        "https://*.twitter.com/*",
+        "https://*.reddit.com/*",
+        "https://*.tiktok.com/*",
+        "https://*.threads.net/*",
+        "https://*.threads.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
